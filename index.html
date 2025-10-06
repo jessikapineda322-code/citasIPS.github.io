@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma de Orientación en Salud y Prevención</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Paleta de colores basada en la identidad visual:
+         * #1F456E (Azul Institucional)
+         * #6BBE42 (Verde Salud/Acción)
+         * #A31F34 (Rojo Advertencia/Cuidado)
+        */
+        :root {
+            --color-primary: #1F456E;
+            --color-success: #6BBE42;
+            --color-warning: #A31F34;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Spinner profesional con colores de la paleta */
+        .animate-spin-custom {
+            border: 4px solid rgba(31, 69, 110, 0.3);
+            /* Color primario translúcido */
+            border-top: 4px solid var(--color-primary);
+            /* Color primario sólido */
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin-right: 12px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen p-8">
+    <header class="text-center mb-12">
+        <div class="flex items-center justify-center text-[var(--color-primary)] mb-2">
+            <svg class="h-10 w-10 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            <h1 class="text-4xl font-extrabold" style="color: var(--color-primary);">IPS Medicina Familiar</h1>
+        </div>
+        <p class="text-xl text-gray-500 mt-1">Tu guía personalizada para el autocuidado y la prevención</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-10">
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[var(--color-success)]">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Guía de Autocuidado - Principios</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-green-50 p-3 rounded-lg flex items-center">
+                    <svg class="h-5 w-5 mr-2 text-[var(--color-success)]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <p class="font-medium text-gray-700">Prevención y Estilo de Vida</p>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                    <svg class="h-5 w-5 mr-2 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <p class="font-medium text-gray-700">Planificación y Bienestar</p>
+                </div>
+                <div class="bg-red-50 p-3 rounded-lg flex items-center">
+                    <svg class="h-5 w-5 mr-2 text-[var(--color-warning)]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                        </path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <p class="font-medium text-gray-700">Atención sin Prejuicios</p>
+                </div>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div id="text-input-module" class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 h-full">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center text-[var(--color-primary)]">
+                    <svg class="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5l-4 4L7 12l-1.5 1.5 4 4 4-4 4-4z"></path>
+                    </svg>
+                    Paso 1: Describe tu Situación y genera tu Cita
+                </h2>
+                <textarea id="text-input"
+                    class="w-full p-3 border-2 border-gray-200 rounded-lg focus:ring-blue-500 focus:border-blue-500 h-40 transition"
+                    placeholder="Escribe aquí tu consulta de salud, riesgo o situación... (Mínimo 10 caracteres)"></textarea>
+            </div>
+
+            <div id="image-input-module" class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 h-full">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center text-[var(--color-primary)]">
+                    <svg class="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 12l-3-3m0 0l-3 3m3-3V19"></path>
+                        <path d="M6 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1"></path>
+                    </svg>
+                    Paso 2 (Opcional): Sube una Imagen
+                </h2>
+                <input type="file" id="image-input" accept="image/*"
+                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 mb-4">
+                <div id="image-preview" class="mt-4 hidden text-center">
+                    <img src="#" alt="Previsualización de la imagen"
+                        class="rounded-lg shadow-md max-w-full h-auto mx-auto border border-gray-200 max-h-40 object-cover">
+                    <button id="remove-image-button" class="mt-2 text-red-600 hover:text-red-800 text-sm font-medium">
+                        <svg class="h-4 w-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                        </svg>
+                        Eliminar Imagen
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center pt-4">
+            <button id="analyze-button" disabled
+                class="w-full max-w-sm py-4 rounded-xl text-xl font-extrabold transition duration-300 shadow-lg hover:shadow-xl
+                       bg-[var(--color-success)] hover:bg-green-700 text-white 
+                       disabled:bg-gray-300 disabled:cursor-not-allowed disabled:text-gray-500 flex items-center justify-center">
+                Obtener Orientación de Salud
+            </button>
+            <div id="loading-spinner"
+                class="mt-4 hidden text-center text-[var(--color-primary)] font-semibold flex items-center justify-center">
+                <span class="animate-spin-custom"></span>
+                <p>Evaluando tu situación y construyendo la ruta...</p>
+            </div>
+            <div id="error-message" class="mt-4 hidden p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+            </div>
+        </div>
+
+        <div id="result-module" class="hidden">
+            <div class="bg-white shadow-xl rounded-xl p-8 border-t-4 border-[var(--color-warning)]">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <svg class="h-8 w-8 mr-3 text-[var(--color-warning)]" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Paso 3: Orientación y Ruta Personalizada
+                </h3>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-5">
+                    <p class="font-bold text-yellow-800">⚠️ DESCARGO DE RESPONSABILIDAD</p>
+                    <p class="text-sm text-yellow-700 mt-1">Esta herramienta es de orientación y prevención. NO debe
+                        usarse para diagnóstico o tratamiento. Consulta siempre a un profesional.</p>
+                </div>
+                <div id="ai-output-content" class="space-y-6">
+                </div>
+            </div>
+        </div>
+
+        <div id="marketplace-module"
+            class="hidden bg-white p-8 rounded-xl shadow-xl border-t-4 border-[var(--color-primary)]">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                <svg class="h-8 w-8 mr-3 text-[var(--color-primary)]" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Paso 4: Conexión con Servicios de Apoyo
+            </h2>
+            <div id="doctor-recommendation-content" class="space-y-4">
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center mt-12 text-gray-500 text-sm">
+        Plataforma de Orientación de Salud (v1.0).
+    </footer>
+
+    <script type="module">
+        import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+        // NOTA: Reemplaza ESTA CLAVE por tu clave REAL de Gemini.
+        const GEMINI_API_KEY = "AIzaSyDFsHLIzRMlQsZYT9_dHYlJVgb5E7Iexn8";
+        const MODEL_NAME = "gemini-2.5-flash";
+
+        const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+        const model = genAI.getGenerativeModel({ model: MODEL_NAME });
+
+        // --- Referencias DOM (igual que antes) ---
+        const textInput = document.getElementById("text-input");
+        const imageInput = document.getElementById("image-input");
+        const analyzeButton = document.getElementById("analyze-button");
+        const loadingSpinner = document.getElementById("loading-spinner");
+        const errorMessageDiv = document.getElementById("error-message");
+        const resultModule = document.getElementById("result-module");
+        const marketplaceModule = document.getElementById("marketplace-module");
+        const aiOutputContent = document.getElementById("ai-output-content");
+        const doctorRecommendationContent = document.getElementById("doctor-recommendation-content");
+        const imagePreview = document.querySelector("#image-preview img");
+        const imagePreviewContainer = document.getElementById("image-preview");
+        const removeImageButton = document.getElementById("remove-image-button");
+        const defaultButtonText = "Obtener Orientación de Salud";
+
+        // --- Funciones de control de estado y preview de imagen (igual que antes) ---
+        function updateAnalyzeButtonState() {
+            const hasText = textInput.value.trim().length >= 10;
+            const hasImage = imageInput.files.length > 0;
+            analyzeButton.disabled = !(hasText || hasImage);
+            analyzeButton.textContent = defaultButtonText;
+        }
+
+        textInput.addEventListener("input", updateAnalyzeButtonState);
+        imageInput.addEventListener("change", (event) => {
+            if (event.target.files.length > 0) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    imagePreviewContainer.classList.remove("hidden");
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imagePreviewContainer.classList.add("hidden");
+                imagePreview.src = "#";
+            }
+            updateAnalyzeButtonState();
+        });
+
+        removeImageButton.addEventListener("click", () => {
+            imageInput.value = '';
+            imagePreviewContainer.classList.add("hidden");
+            imagePreview.src = "#";
+            updateAnalyzeButtonState();
+        });
+
+        function fileToGenerativePart(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resolve({
+                        inlineData: {
+                            data: reader.result.split(",")[1],
+                            mimeType: file.type,
+                        },
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function displayError(msg) {
+            errorMessageDiv.textContent = msg;
+            errorMessageDiv.classList.remove("hidden");
+            loadingSpinner.classList.add("hidden");
+            analyzeButton.textContent = defaultButtonText;
+            updateAnalyzeButtonState();
+        }
+
+        // --- FUNCIÓN CLAVE: El Prompt Adaptado para COP ---
+        function createPrompt(userInput, imagePart, copPrices) {
+            let promptText = `
+Eres un asistente de orientación en Prevención y Promoción de la Salud en Colombia. Tu objetivo es analizar la descripción proporcionada por el usuario, clasificarla y ofrecer una ruta de acción.
+
+Rangos de Precios de Referencia en Pesos Colombianos (COP) para simulación:
+- Consulta de Médico General: ${copPrices.medicoGeneral}
+- Consulta de Especialista (Psicología/Nutrición): ${copPrices.especialista}
+- Taller/Curso de Prevención: ${copPrices.taller}
+- Paquete Básico de Chequeo/Laboratorio: ${copPrices.chequeo}
+
+Ejes Temáticos: [Prevención y manejo de crónicas, Salud mental, Estilos de vida saludables, Salud sexual y reproductiva, Vacunación, Primera infancia, Envejecimiento, Prevención de sustancias, Autocuidado].
+
+`;
+            if (userInput) {
+                promptText += `\nDescripción del usuario: "${userInput}"`;
+            }
+            if (imagePart) {
+                promptText += `\nAnaliza la imagen en el contexto de la descripción (si existe) o de forma independiente (estilo de vida, nutrición, etc.).`;
+            }
+
+            promptText += `
+
+Basado en la información, genera la respuesta con el Eje Temático más relevante, un consejo de prevención o acción, y recomienda un profesional o servicio asociado.
+
+Devuelve SOLO JSON con esta estructura ESTRICTA:
+{
+  "resumenSituacion": "string",
+  "ejeTematico": "string",
+  "accionRecomendada": "string",
+  "especialidadRecomendada": "string",
+  "profesionalRecomendado": {
+    "nombre": "string",
+    "rating": number, // 3.0 a 5.0
+    "costoReferenciaCOP": number // Utiliza los rangos COP
+  },
+  "serviciosMarketplace": [
+    { "nombreServicio": "string", "precioCOP": number },
+    { "nombreServicio": "string", "precioCOP": number },
+    { "nombreServicio": "string", "precioCOP": number }
+  ]
+}`;
+            return promptText;
+        }
+
+        // --- Lógica Principal de Análisis (Modificada para recibir precios COP) ---
+        async function analyzeContent(copPrices) {
+            const userInput = textInput.value.trim();
+            const file = imageInput.files[0];
+
+            if (!userInput && !file) {
+                return displayError("Por favor, describe tu situación o sube una imagen.");
+            }
+
+            loadingSpinner.classList.remove("hidden");
+            errorMessageDiv.classList.add("hidden");
+            analyzeButton.disabled = true;
+            analyzeButton.innerHTML = `<span class="animate-spin-custom"></span> Evaluando...`;
+
+            try {
+                let imagePart = null;
+                if (file) {
+                    imagePart = await fileToGenerativePart(file);
+                }
+
+                const prompt = createPrompt(userInput, imagePart, copPrices);
+
+                let parts = [];
+                parts.push(prompt);
+                if (imagePart) {
+                    parts.push(imagePart);
+                }
+
+                const result = await model.generateContent(parts);
+                const raw = result.response.text().trim().replace(/^```json|```$/g, "");
+                const data = JSON.parse(raw);
+                renderResults(data);
+            } catch (e) {
+                console.error("Error:", e);
+                displayError("Error al conectar con Gemini: " + (e.message || "Verifica tu Clave API."));
+            } finally {
+                loadingSpinner.classList.add("hidden");
+                analyzeButton.textContent = defaultButtonText;
+                updateAnalyzeButtonState();
+            }
+        }
+
+        // --- Renderizado de Resultados (Adaptado a COP) ---
+        function renderResults(data) {
+            // Helper para formatear COP
+            const formatCOP = (num) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(num);
+
+            aiOutputContent.innerHTML = `
+                <div class="border-b pb-4">
+                  <span class="font-semibold text-gray-700 block text-sm">Eje Temático Principal:</span>
+                  <span class="text-xl font-bold text-[var(--color-primary)]">${data.ejeTematico}</span>
+                </div>
+                <div class="border-b pb-4">
+                  <span class="font-semibold text-gray-700 block text-sm">Resumen de la Situación:</span>
+                  <span class="text-gray-600">${data.resumenSituacion}</span>
+                </div>
+                <div class="border-b pb-4">
+                  <span class="font-semibold text-gray-700 block text-sm">Acción de Prevención Sugerida:</span>
+                  <span class="text-[var(--color-success)] font-medium">${data.accionRecomendada}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="font-semibold text-gray-700">Profesional Sugerido:</span>
+                  <span class="font-medium text-blue-600">${data.especialidadRecomendada}</span>
+                </div>
+            `;
+            resultModule.classList.remove("hidden");
+
+            const services = data.serviciosMarketplace
+                .map(
+                    (s) => `<li class="flex justify-between items-center bg-gray-50 p-3 rounded-lg border-l-4 border-gray-200 hover:shadow-sm transition duration-150">
+                        <span class="font-medium text-gray-700">${s.nombreServicio}</span>
+                        <span class="font-bold text-green-700">${formatCOP(s.precioCOP)}</span>
+                    </li>`
+                )
+                .join("");
+
+            doctorRecommendationContent.innerHTML = `
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+                    <h4 class="text-xl font-bold text-blue-700 mb-2">Profesional de Contacto Sugerido</h4>
+                    <div class="flex justify-between items-center">
+                        <p class="font-semibold text-lg">${data.profesionalRecomendado.nombre} (${data.especialidadRecomendada})</p>
+                        <span class="text-xl font-bold text-yellow-500">${data.profesionalRecomendado.rating.toFixed(1)} ⭐</span>
+                    </div>
+                    <p class="mt-2 text-gray-600">Costo de Referencia (Simulado): <span class="font-bold text-[var(--color-primary)]">${formatCOP(data.profesionalRecomendado.costoReferenciaCOP)}</span></p>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Servicios de Apoyo y Prevención</h4>
+                <ul class="space-y-3">${services}</ul>
+                <button class="mt-6 w-full py-3 bg-[var(--color-success)] hover:bg-green-700 text-white font-bold rounded-lg transition duration-300">
+                    Solicitar Cita / Información
+                </button>
+            `;
+            marketplaceModule.classList.remove("hidden");
+        }
+
+        // --- Inicialización ---
+        // Al hacer clic, se llama la función principal, que ahora requiere los precios COP.
+        // La ejecución real ocurrirá una vez que se obtengan los precios de la búsqueda.
+        // Temporalmente, antes de la búsqueda, usamos valores por defecto para evitar errores.
+        const defaultCopPrices = {
+            medicoGeneral: '50.000 COP a 120.000 COP',
+            especialista: '150.000 COP a 350.000 COP',
+            taller: '80.000 COP a 180.000 COP',
+            chequeo: '120.000 COP a 300.000 COP'
+        };
+
+        // El evento de clic llamará a la función principal con los precios de la búsqueda (o los default)
+        analyzeButton.addEventListener("click", () => analyzeContent(window.copPrices || defaultCopPrices));
+
+        updateAnalyzeButtonState(); // Inicializar estado del botón
+    </script>
+</body>
+
+</html>
